@@ -1,8 +1,25 @@
-<!doctype html><html><head><meta charset="utf-8"><title> PoC mcy0x</title></head>
-<body><h1>Open Redirect PoC — mcy0x</h1>
-<p>Origin: <code id="o"></code> · Referrer: <code id="r"></code></p>
-<script>
-document.getElementById('o').textContent=location.origin;
-document.getElementById('r').textContent=document.referrer||'(empty)';
-alert('PoC — mcy0x '+location.origin);
-</script></body></html>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PoC — mcy0x</title>
+</head>
+<body>
+  <h1>PoC Alert — mcy0x</h1>
+  <p>Origin: <span id="origin"></span></p>
+  <p>Full URL: <span id="href"></span></p>
+  <p>Referrer: <span id="referrer"></span></p>
+
+  <script>
+    const originVal = window.location.origin;
+    const hrefVal = window.location.href;
+    const refVal = document.referrer || "(empty)";
+
+    document.getElementById("origin").textContent = originVal;
+    document.getElementById("href").textContent = hrefVal;
+    document.getElementById("referrer").textContent = refVal;
+
+    alert("PoC — mcy0x | Origin: " + originVal + " | Referrer: " + refVal);
+  </script>
+</body>
+</html>
